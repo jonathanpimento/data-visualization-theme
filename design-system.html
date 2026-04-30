@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analysis Report Design System</title>
+  <meta name="description" content="Design tokens and components for HTML data analysis reports: neutral UI, chart colors, tables, charts, and report chrome.">
+  <meta name="keywords" content="design system, data analysis, report, HTML, CSS">
+  <meta name="author" content="Jonathan Pimento">
+  <link rel="canonical" href="https://jonathanpimento.com/theme/design-system.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffffff'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='14' font-family='system-ui' fill='%232d2d2d'%3Eα%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Analysis Report Design System">
+  <meta property="og:description" content="Tokens and components for HTML data analysis reports.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Analysis Report Design System">
+  <meta name="twitter:description" content="Tokens and components for HTML data analysis reports.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body class="ds-theme">
+  <nav class="ds-nav-rail" aria-label="On this page">
+    <ul class="ds-nav-rail__list">
+      <li><a class="ds-nav-rail__link" href="#sec-foundations"><span class="ds-nav-rail__dot" aria-hidden="true"></span><span class="ds-nav-rail__label">Foundations</span></a></li>
+      <li><a class="ds-nav-rail__link" href="#sec-chrome"><span class="ds-nav-rail__dot" aria-hidden="true"></span><span class="ds-nav-rail__label">Report chrome</span></a></li>
+      <li><a class="ds-nav-rail__link" href="#sec-prose"><span class="ds-nav-rail__dot" aria-hidden="true"></span><span class="ds-nav-rail__label">Body copy</span></a></li>
+      <li><a class="ds-nav-rail__link" href="#sec-exec"><span class="ds-nav-rail__dot" aria-hidden="true"></span><span class="ds-nav-rail__label">Executive summary</span></a></li>
+      <li><a class="ds-nav-rail__link" href="#sec-insights"><span class="ds-nav-rail__dot" aria-hidden="true"></span><span class="ds-nav-rail__label">Key insights</span></a></li>
+      <li><a class="ds-nav-rail__link" href="#sec-metrics"><span class="ds-nav-rail__dot" aria-hidden="true"></span><span class="ds-nav-rail__label">Metric tiles</span></a></li>
+      <li><a class="ds-nav-rail__link" href="#sec-table"><span class="ds-nav-rail__dot" aria-hidden="true"></span><span class="ds-nav-rail__label">Table</span></a></li>
+      <li><a class="ds-nav-rail__link" href="#sec-progress"><span class="ds-nav-rail__dot" aria-hidden="true"></span><span class="ds-nav-rail__label">Progress</span></a></li>
+      <li><a class="ds-nav-rail__link" href="#sec-chart-bar"><span class="ds-nav-rail__dot" aria-hidden="true"></span><span class="ds-nav-rail__label">Bar chart</span></a></li>
+      <li><a class="ds-nav-rail__link" href="#sec-chart-line"><span class="ds-nav-rail__dot" aria-hidden="true"></span><span class="ds-nav-rail__label">Line chart</span></a></li>
+      <li><a class="ds-nav-rail__link" href="#sec-chart-pie"><span class="ds-nav-rail__dot" aria-hidden="true"></span><span class="ds-nav-rail__label">Pie chart</span></a></li>
+      <li><a class="ds-nav-rail__link" href="#sec-chart-hist"><span class="ds-nav-rail__dot" aria-hidden="true"></span><span class="ds-nav-rail__label">Histogram</span></a></li>
+      <li><a class="ds-nav-rail__link" href="#sec-stack-bar"><span class="ds-nav-rail__dot" aria-hidden="true"></span><span class="ds-nav-rail__label">Stacked bar</span></a></li>
+      <li><a class="ds-nav-rail__link" href="#sec-stack-area"><span class="ds-nav-rail__dot" aria-hidden="true"></span><span class="ds-nav-rail__label">Stacked area</span></a></li>
+      <li><a class="ds-nav-rail__link" href="#sec-venn"><span class="ds-nav-rail__dot" aria-hidden="true"></span><span class="ds-nav-rail__label">Venn</span></a></li>
+      <li><a class="ds-nav-rail__link" href="#sec-sankey"><span class="ds-nav-rail__dot" aria-hidden="true"></span><span class="ds-nav-rail__label">Sankey</span></a></li>
+      <li><a class="ds-nav-rail__link" href="#sec-tags"><span class="ds-nav-rail__dot" aria-hidden="true"></span><span class="ds-nav-rail__label">Tags &amp; tooltips</span></a></li>
+      <li><a class="ds-nav-rail__link" href="#sec-tabs"><span class="ds-nav-rail__dot" aria-hidden="true"></span><span class="ds-nav-rail__label">Tabs</span></a></li>
+    </ul>
+  </nav>
+
+  <div class="ds-layout">
+    <main class="ds-page">
+      <header class="ds-report-header">
+        <p class="ds-eyebrow">Design system</p>
+        <h1 class="ds-report-title">Analysis Report UI</h1>
+        <p class="ds-report-subtitle">Neutral surfaces, grid page background, and an eight-color chart system. <strong class="ds-font-numeric">IBM Plex Mono</strong> for numbers, <strong>DM Sans</strong> for copy. Charts use <a href="https://echarts.apache.org/" rel="noopener noreferrer">Apache ECharts</a> — click chart elements to open tooltips.</p>
+      </header>
+
+      <section class="ds-showcase-section" id="sec-foundations" aria-labelledby="h-foundations">
+        <div class="ds-part-header">
+          <h2 id="h-foundations">Foundations</h2>
+          <span class="ds-note">Tokens in theme.css</span>
+        </div>
+
+        <h3 class="ds-section-label">Neutral surfaces</h3>
+        <div class="ds-chart" style="padding:18px 20px">
+          <div class="ds-grid-3" style="gap:12px">
+            <div style="padding:14px;border-radius:8px;background:var(--page-bg);border:1px solid var(--border)"><span class="ds-font-numeric" style="font-size:11px;color:var(--text-muted)">--page-bg</span></div>
+            <div style="padding:14px;border-radius:8px;background:var(--surface);border:1px solid var(--border)"><span class="ds-font-numeric" style="font-size:11px;color:var(--text-muted)">--surface</span></div>
+            <div style="padding:14px;border-radius:8px;background:var(--surface-subtle);border:1px solid var(--border)"><span class="ds-font-numeric" style="font-size:11px;color:var(--text-muted)">--surface-subtle</span></div>
+          </div>
+          <p class="ds-diagram-note" style="margin-top:12px;margin-bottom:0">Primary text, muted meta, and borders stay neutral so charts carry color.</p>
+        </div>
+
+        <h3 class="ds-section-label" style="margin-top:28px">Chart palette — cool to warm</h3>
+        <div class="ds-chart" style="padding:18px 20px">
+          <table class="ds-legend-table">
+            <thead>
+              <tr>
+                <th scope="col">Token</th>
+                <th scope="col">Role</th>
+                <th scope="col" class="ds-lt-num">Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="ds-legend-swatch" style="background:var(--chart-1)"></span><span class="ds-font-numeric">--chart-1</span></td><td>Sky · coolest</td><td class="ds-lt-num">Index 82</td></tr>
+              <tr><td><span class="ds-legend-swatch" style="background:var(--chart-2)"></span><span class="ds-font-numeric">--chart-2</span></td><td>Teal · links &amp; focus use this slot</td><td class="ds-lt-num">Δ +4.1%</td></tr>
+              <tr><td><span class="ds-legend-swatch" style="background:var(--chart-3)"></span><span class="ds-font-numeric">--chart-3</span></td><td>Violet</td><td class="ds-lt-num">Risk tier</td></tr>
+              <tr><td><span class="ds-legend-swatch" style="background:var(--chart-4)"></span><span class="ds-font-numeric">--chart-4</span></td><td>Plum</td><td class="ds-lt-num">Highlight</td></tr>
+              <tr><td><span class="ds-legend-swatch" style="background:var(--chart-5)"></span><span class="ds-font-numeric">--chart-5</span></td><td>Sage</td><td class="ds-lt-num">Bin peak</td></tr>
+              <tr><td><span class="ds-legend-swatch" style="background:var(--chart-6)"></span><span class="ds-font-numeric">--chart-6</span></td><td>Yellow</td><td class="ds-lt-num">Stage C</td></tr>
+              <tr><td><span class="ds-legend-swatch" style="background:var(--chart-7)"></span><span class="ds-font-numeric">--chart-7</span></td><td>Amber</td><td class="ds-lt-num">Organic mix</td></tr>
+              <tr><td><span class="ds-legend-swatch" style="background:var(--chart-8)"></span><span class="ds-font-numeric">--chart-8</span></td><td>Coral · warmest</td><td class="ds-lt-num">Closed-won</td></tr>
+            </tbody>
+          </table>
+          <p class="ds-diagram-note" style="margin-top:12px;margin-bottom:0">Soft fills use <span class="ds-font-numeric">--chart-N-soft</span> for tags and shaded regions. Multi-series charts cycle <span class="ds-font-numeric">1→8</span> in this cool-to-warm order.</p>
+        </div>
+
+        <h3 class="ds-section-label" style="margin-top:28px">Typography</h3>
+        <div class="ds-prose ds-chart" style="padding:20px 22px;margin:0">
+          <p><strong>DM Sans</strong> — headings, body, labels. Keep measure near 60 characters for dense paragraphs.</p>
+          <p class="ds-font-numeric" style="margin:0;font-size:14px;color:var(--text)">IBM Plex Mono · 0123456789 · 1,284,009 · +14.2%</p>
+        </div>
+      </section>
+
+      <section class="ds-showcase-section" id="sec-chrome" aria-labelledby="h-chrome">
+        <div class="ds-part-header">
+          <h2 id="h-chrome">Report chrome</h2>
+        </div>
+        <header class="ds-report-header ds-chart" style="margin-bottom:16px;padding:22px 24px">
+          <p class="ds-eyebrow">Quarterly snapshot</p>
+          <h2 class="ds-report-title" style="font-size:1.45rem">North America funnel</h2>
+          <p class="ds-report-subtitle">April 1 – April 28, 2026 · excludes internal test accounts</p>
+        </header>
+        <footer class="ds-report-footer ds-chart" style="margin-top:0;padding:16px 24px">
+          <span>Generated for stakeholders · not for redistribution</span>
+          <span class="ds-font-numeric">Ref · ANA-2026-04</span>
+        </footer>
+      </section>
+
+      <section class="ds-showcase-section" id="sec-prose" aria-labelledby="h-prose">
+        <h3 class="ds-section-title"><span class="ds-section-title__num">01</span>Text block</h3>
+        <div class="ds-prose ds-chart" style="padding:22px 24px">
+          <p>Use <code class="ds-font-numeric" style="font-size:12px">.ds-prose</code> inside a bordered surface for methodology, caveats, or definitions. One idea per paragraph; lead with the implication, then the method.</p>
+          <p style="margin-bottom:0">This component uses the same border and radius as figures so the page rhythm stays even.</p>
+        </div>
+      </section>
+
+      <section class="ds-showcase-section" id="sec-exec" aria-labelledby="h-exec">
+        <h3 class="ds-section-title"><span class="ds-section-title__num">02</span>Executive summary</h3>
+        <div class="ds-exec-summary">
+          <p class="ds-exec-summary__label">Executive summary</p>
+          <p class="ds-exec-summary__title">Activation improved week-over-week</p>
+          <ol class="ds-list-num">
+            <li><strong>North</strong> led volume (<span class="ds-font-numeric">56K</span> sessions) while <strong>West</strong> had the highest conversion (<span class="ds-font-numeric">6.1%</span>).</li>
+            <li>Latency p95 dropped <span class="ds-font-numeric">18%</span> after the cache rollout (see histogram).</li>
+            <li><strong>Risk:</strong> partner-led traffic is flat; Social needs creative refresh.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="ds-showcase-section" id="sec-insights" aria-labelledby="h-insights">
+        <h3 class="ds-section-title"><span class="ds-section-title__num">03</span>Key insights</h3>
+        <p class="ds-diagram-note" style="margin:-8px 0 16px">Same pattern as the paywall dashboard — label, headline, stats row, narrative body.</p>
+        <div class="ds-insights-grid">
+          <article class="ds-insight-card">
+            <p class="ds-insight-card__label">Top segment</p>
+            <h4 class="ds-insight-card__name">Organic search</h4>
+            <p class="ds-insight-card__area">Acquisition · branded &amp; non-brand</p>
+            <div class="ds-insight-card__stats">
+              <div class="ds-insight-card__stat">
+                <div class="ds-insight-card__stat-label">Users</div>
+                <div class="ds-insight-card__stat-val ds-font-numeric">52.4K</div>
+              </div>
+              <div class="ds-insight-card__stat">
+                <div class="ds-insight-card__stat-label">Conv.</div>
+                <div class="ds-insight-card__stat-val ds-font-numeric">5.02%</div>
+              </div>
+              <div class="ds-insight-card__stat">
+                <div class="ds-insight-card__stat-label">Δ WoW</div>
+                <div class="ds-insight-card__stat-val ds-font-numeric">+0.4pp</div>
+              </div>
+            </div>
+            <p class="ds-insight-card__body">Branded queries recovered after the homepage experiment shipped; non-brand still trails plan by ~8%.</p>
+          </article>
+          <article class="ds-insight-card">
+            <p class="ds-insight-card__label">Biggest gap</p>
+            <h4 class="ds-insight-card__name">Paid social</h4>
+            <p class="ds-insight-card__area">Remarketing · prospecting</p>
+            <div class="ds-insight-card__stats">
+              <div class="ds-insight-card__stat">
+                <div class="ds-insight-card__stat-label">Spend</div>
+                <div class="ds-insight-card__stat-val ds-font-numeric">$84K</div>
+              </div>
+              <div class="ds-insight-card__stat">
+                <div class="ds-insight-card__stat-label">CPA</div>
+                <div class="ds-insight-card__stat-val ds-font-numeric">$62</div>
+              </div>
+              <div class="ds-insight-card__stat">
+                <div class="ds-insight-card__stat-label">CTR</div>
+                <div class="ds-insight-card__stat-val ds-font-numeric">0.9%</div>
+              </div>
+            </div>
+            <p class="ds-insight-card__body">CTR is down Creatives 2–4; test winner from week 3 has not been scaled to full budget yet.</p>
+          </article>
+          <article class="ds-insight-card">
+            <p class="ds-insight-card__label">Operational</p>
+            <h4 class="ds-insight-card__name">API latency</h4>
+            <p class="ds-insight-card__area">Edge · origin</p>
+            <div class="ds-insight-card__stats">
+              <div class="ds-insight-card__stat">
+                <div class="ds-insight-card__stat-label">p50</div>
+                <div class="ds-insight-card__stat-val ds-font-numeric">118ms</div>
+              </div>
+              <div class="ds-insight-card__stat">
+                <div class="ds-insight-card__stat-label">p95</div>
+                <div class="ds-insight-card__stat-val ds-font-numeric">340ms</div>
+              </div>
+              <div class="ds-insight-card__stat">
+                <div class="ds-insight-card__stat-label">Errors</div>
+                <div class="ds-insight-card__stat-val ds-font-numeric">0.02%</div>
+              </div>
+            </div>
+            <p class="ds-insight-card__body">p95 improved sharply after cache warming; monitor origin during peak EU hours.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="ds-showcase-section" id="sec-metrics" aria-labelledby="h-metrics">
+        <h3 class="ds-section-title"><span class="ds-section-title__num">04</span>Metric tiles</h3>
+        <p class="ds-diagram-note" style="margin:-8px 0 16px">Wide tiles with neutral chrome; pair metrics to chart series via tags or legends — not left stripes.</p>
+        <div class="ds-metric-grid">
+          <div class="ds-metric-tile">
+            <div class="ds-metric-tile__label">Sessions</div>
+            <div class="ds-metric-tile__value ds-font-numeric">128.4<span class="ds-unit">K</span></div>
+            <div class="ds-metric-tile__hint">↑ 3.1% vs prior · peak Tue</div>
+          </div>
+          <div class="ds-metric-tile">
+            <div class="ds-metric-tile__label">Conversion</div>
+            <div class="ds-metric-tile__value ds-font-numeric">4.26<span class="ds-unit">%</span></div>
+            <div class="ds-metric-tile__hint">Median time 2m 14s · NA 41%</div>
+          </div>
+          <div class="ds-metric-tile">
+            <div class="ds-metric-tile__label">CPA target</div>
+            <div class="ds-metric-tile__value ds-font-numeric">$54</div>
+            <div class="ds-metric-tile__hint">Under plan $6 · Social +8% vs plan</div>
+          </div>
+          <div class="ds-metric-tile">
+            <div class="ds-metric-tile__label">Opportunity</div>
+            <div class="ds-metric-tile__value ds-font-numeric">+920</div>
+            <div class="ds-metric-tile__hint">Users at target CR 5.5%</div>
+          </div>
+          <div class="ds-metric-tile">
+            <div class="ds-metric-tile__label">ARPU</div>
+            <div class="ds-metric-tile__value ds-font-numeric">$42</div>
+            <div class="ds-metric-tile__hint">Blended · new $38 · expand $61</div>
+          </div>
+          <div class="ds-metric-tile">
+            <div class="ds-metric-tile__label">Churn</div>
+            <div class="ds-metric-tile__value ds-font-numeric">2.1<span class="ds-unit">%</span></div>
+            <div class="ds-metric-tile__hint">Voluntary 62% · involuntary 38%</div>
+          </div>
+          <div class="ds-metric-tile">
+            <div class="ds-metric-tile__label">NPS</div>
+            <div class="ds-metric-tile__value ds-font-numeric">+34</div>
+            <div class="ds-metric-tile__hint">Rolling 90d · 2.8K responses</div>
+          </div>
+          <div class="ds-metric-tile">
+            <div class="ds-metric-tile__label">Payback</div>
+            <div class="ds-metric-tile__value ds-font-numeric">11<span class="ds-unit">mo</span></div>
+            <div class="ds-metric-tile__hint">Sensitivity band 9–14 mo</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-showcase-section" id="sec-table" aria-labelledby="h-table">
+        <h3 class="ds-section-title"><span class="ds-section-title__num">05</span>Table</h3>
+        <div class="ds-table-wrap">
+          <table class="ds-table">
+            <thead>
+              <tr>
+                <th scope="col">Region</th>
+                <th scope="col">Channel tag</th>
+                <th scope="col" class="ds-th-num">Users</th>
+                <th scope="col" class="ds-th-num">Conv.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="ds-row-highlight"><td>North America</td><td><span class="ds-tag ds-tag--1">Sky</span></td><td class="ds-td-num">52,390</td><td class="ds-td-num">5.02%</td></tr>
+              <tr><td>Europe</td><td><span class="ds-tag ds-tag--2">Teal</span></td><td class="ds-td-num">38,120</td><td class="ds-td-num">4.41%</td></tr>
+              <tr><td>APAC</td><td><span class="ds-tag ds-tag--3">Violet</span></td><td class="ds-td-num">29,004</td><td class="ds-td-num">3.95%</td></tr>
+              <tr><td>LATAM</td><td><span class="ds-tag ds-tag--4">Plum</span></td><td class="ds-td-num">14,220</td><td class="ds-td-num">3.12%</td></tr>
+              <tr><td>UKI</td><td><span class="ds-tag ds-tag--5">Sage</span></td><td class="ds-td-num">11,090</td><td class="ds-td-num">4.88%</td></tr>
+              <tr><td>MEA</td><td><span class="ds-tag ds-tag--6">Yellow</span></td><td class="ds-td-num">8,440</td><td class="ds-td-num">2.67%</td></tr>
+              <tr><td>GC</td><td><span class="ds-tag ds-tag--7">Amber</span></td><td class="ds-td-num">6,102</td><td class="ds-td-num">3.55%</td></tr>
+              <tr><td>Other</td><td><span class="ds-tag ds-tag--8">Coral</span></td><td class="ds-td-num">3,881</td><td class="ds-td-num">1.98%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ds-figure-meta">
+          <p class="ds-figure-meta__title">Legend</p>
+          <table class="ds-legend-table">
+            <tbody>
+              <tr><th scope="row">Channel tag</th><td colspan="2"><strong>Semantic hues</strong> — quick scanning; Users/Conv. use tabular figures.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="ds-showcase-section" id="sec-progress" aria-labelledby="h-progress">
+        <h3 class="ds-section-title"><span class="ds-section-title__num">06</span>Progress</h3>
+        <p class="ds-diagram-note" style="margin:-8px 0 14px">Tracks map to chart colors <span class="ds-font-numeric">1–4</span>; click underlined labels for targets.</p>
+        <div class="ds-stack" style="gap:14px;max-width:100%">
+          <div class="ds-progress">
+            <div class="ds-progress__track"><div class="ds-progress__fill ds-progress__fill--1" style="width:72%"></div></div>
+            <div class="ds-progress__meta"><span><span class="ds-tip ds-tip--click" role="button" tabindex="0" aria-expanded="false" aria-label="Goal definition">Goal<span class="ds-tip__bubble">Target = 100% of Q2 revenue plan; current pace annualizes to 94%.</span></span> · North</span><span class="ds-font-numeric">72%</span></div>
+          </div>
+          <div class="ds-progress">
+            <div class="ds-progress__track"><div class="ds-progress__fill ds-progress__fill--2" style="width:58%"></div></div>
+            <div class="ds-progress__meta"><span>Rollout · EU</span><span class="ds-font-numeric">58%</span></div>
+          </div>
+          <div class="ds-progress ds-progress--thin">
+            <div class="ds-progress__track"><div class="ds-progress__fill ds-progress__fill--3" style="width:41%"></div></div>
+            <div class="ds-progress__meta"><span>Quality score</span><span class="ds-font-numeric">41%</span></div>
+          </div>
+          <div class="ds-progress ds-progress--thin">
+            <div class="ds-progress__track"><div class="ds-progress__fill" style="width:88%;background:var(--chart-4)"></div></div>
+            <div class="ds-progress__meta"><span>Uptime</span><span class="ds-font-numeric">88%</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-showcase-section" id="sec-chart-bar" aria-labelledby="h-bar">
+        <h3 class="ds-section-title"><span class="ds-section-title__num">07</span>Bar chart</h3>
+        <figure class="ds-chart">
+          <figcaption class="ds-chart__title">Regional revenue index · click a bar for rank &amp; value</figcaption>
+          <div id="ds-chart-bar" class="ds-echarts" role="img" aria-label="Bar chart"></div>
+          <div class="ds-figure-meta">
+            <p class="ds-figure-meta__title">Color legend</p>
+            <table class="ds-legend-table">
+              <thead><tr><th>Bar</th><th>Color</th><th scope="col" class="ds-lt-num">Index</th></tr></thead>
+              <tbody>
+                <tr><td>NA</td><td><span class="ds-font-numeric">--chart-1</span></td><td class="ds-lt-num">82</td></tr>
+                <tr><td>EU</td><td><span class="ds-font-numeric">--chart-2</span></td><td class="ds-lt-num">71</td></tr>
+                <tr><td>APAC</td><td><span class="ds-font-numeric">--chart-3</span></td><td class="ds-lt-num">91</td></tr>
+                <tr><td>LATAM</td><td><span class="ds-font-numeric">--chart-4</span></td><td class="ds-lt-num">56</td></tr>
+                <tr><td colspan="3" style="font-size:11px;color:var(--text-muted);padding-top:8px;border-bottom:none">Remaining regions cycle <span class="ds-font-numeric">--chart-5…8</span> in order.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </figure>
+      </section>
+
+      <section class="ds-showcase-section" id="sec-chart-line" aria-labelledby="h-line">
+        <h3 class="ds-section-title"><span class="ds-section-title__num">08</span>Line chart</h3>
+        <figure class="ds-chart">
+          <figcaption class="ds-chart__title">Weekly trend · four series · click a week</figcaption>
+          <div id="ds-chart-line" class="ds-echarts ds-echarts--tall" role="img" aria-label="Line chart"></div>
+          <div class="ds-figure-meta">
+            <p class="ds-figure-meta__title">Series ↔ palette</p>
+            <table class="ds-legend-table">
+              <tbody>
+                <tr><th scope="row">North</th><td colspan="2"><span class="ds-font-numeric">--chart-1</span></td></tr>
+                <tr><th scope="row">South</th><td colspan="2"><span class="ds-font-numeric">--chart-2</span></td></tr>
+                <tr><th scope="row">East</th><td colspan="2"><span class="ds-font-numeric">--chart-3</span></td></tr>
+                <tr><th scope="row">West</th><td colspan="2"><span class="ds-font-numeric">--chart-4</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </figure>
+      </section>
+
+      <section class="ds-showcase-section" id="sec-chart-pie" aria-labelledby="h-pie">
+        <h3 class="ds-section-title"><span class="ds-section-title__num">09</span>Pie chart</h3>
+        <figure class="ds-chart">
+          <figcaption class="ds-chart__title">Eight-way mix · click a slice</figcaption>
+          <div id="ds-chart-pie" class="ds-echarts ds-echarts--pie" role="img" aria-label="Pie chart"></div>
+          <div class="ds-figure-meta">
+            <p class="ds-figure-meta__title">Slices ↔ tokens</p>
+            <p class="ds-diagram-note" style="margin:0">Segments α–θ map to <span class="ds-font-numeric">--chart-1</span> through <span class="ds-font-numeric">--chart-8</span> in series order.</p>
+          </div>
+        </figure>
+      </section>
+
+      <section class="ds-showcase-section" id="sec-chart-hist" aria-labelledby="h-hist">
+        <h3 class="ds-section-title"><span class="ds-section-title__num">10</span>Histogram</h3>
+        <figure class="ds-chart">
+          <figcaption class="ds-chart__title">Latency distribution (ms) · one color per bin</figcaption>
+          <div id="ds-chart-histogram" class="ds-echarts" role="img" aria-label="Histogram"></div>
+          <div class="ds-figure-meta">
+            <p class="ds-figure-meta__title">Bin colors</p>
+            <p class="ds-diagram-note" style="margin:0">Bins cycle <span class="ds-font-numeric">chart-1…8</span>; height encodes count (click a bin).</p>
+          </div>
+        </figure>
+      </section>
+
+      <section class="ds-showcase-section" id="sec-stack-bar" aria-labelledby="h-sbar">
+        <h3 class="ds-section-title"><span class="ds-section-title__num">11</span>Stacked bar</h3>
+        <figure class="ds-chart">
+          <figcaption class="ds-chart__title">Weekly composition · four stacks · click axis</figcaption>
+          <div id="ds-chart-stacked-bar" class="ds-echarts ds-echarts--tall" role="img" aria-label="Stacked bar"></div>
+          <div class="ds-figure-meta">
+            <p class="ds-figure-meta__title">Stack legend</p>
+            <table class="ds-legend-table">
+              <tbody>
+                <tr><th scope="row">New</th><td><span class="ds-font-numeric">--chart-1</span></td><td class="ds-lt-num">Top segment</td></tr>
+                <tr><th scope="row">Returning</th><td><span class="ds-font-numeric">--chart-2</span></td><td class="ds-lt-num">Core</td></tr>
+                <tr><th scope="row">Partner</th><td><span class="ds-font-numeric">--chart-3</span></td><td class="ds-lt-num">Referral</td></tr>
+                <tr><th scope="row">Other</th><td><span class="ds-font-numeric">--chart-4</span></td><td class="ds-lt-num">Long tail</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </figure>
+      </section>
+
+      <section class="ds-showcase-section" id="sec-stack-area" aria-labelledby="h-sarea">
+        <h3 class="ds-section-title"><span class="ds-section-title__num">12</span>Stacked area</h3>
+        <figure class="ds-chart">
+          <figcaption class="ds-chart__title">Cumulative layers · click week</figcaption>
+          <div id="ds-chart-stacked-area" class="ds-echarts ds-echarts--tall" role="img" aria-label="Stacked area"></div>
+          <div class="ds-figure-meta">
+            <p class="ds-figure-meta__title">Layers</p>
+            <table class="ds-legend-table">
+              <tbody>
+                <tr><th scope="row">A–D</th><td colspan="2"><span class="ds-font-numeric">--chart-1 … --chart-4</span> · stacked contribution to total height.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </figure>
+      </section>
+
+      <section class="ds-showcase-section" id="sec-venn" aria-labelledby="h-venn">
+        <h3 class="ds-section-title"><span class="ds-section-title__num">13</span>Venn (schematic)</h3>
+        <figure class="ds-chart">
+          <figcaption class="ds-chart__title">Two-set overlap · click chart for counts</figcaption>
+          <div id="ds-chart-venn" class="ds-echarts ds-echarts--venn" role="img" aria-label="Venn diagram"></div>
+          <p class="ds-diagram-note">Graphic ellipses use <span class="ds-font-numeric">--chart-1</span> / <span class="ds-font-numeric">--chart-2</span> strokes and soft fills.</p>
+        </figure>
+      </section>
+
+      <section class="ds-showcase-section" id="sec-sankey" aria-labelledby="h-sankey">
+        <h3 class="ds-section-title"><span class="ds-section-title__num">14</span>Sankey</h3>
+        <figure class="ds-chart">
+          <figcaption class="ds-chart__title">Acquisition funnel · click links or nodes</figcaption>
+          <div id="ds-chart-sankey" class="ds-echarts ds-echarts--tall" role="img" aria-label="Sankey diagram"></div>
+          <div class="ds-figure-meta">
+            <p class="ds-figure-meta__title">Flow legend</p>
+            <table class="ds-legend-table">
+              <thead><tr><th>Stage</th><th>Token</th><th scope="col" class="ds-lt-num">Flow</th></tr></thead>
+              <tbody>
+                <tr><td>Paid → Hub</td><td><span class="ds-font-numeric">chart-1</span></td><td class="ds-lt-num">36</td></tr>
+                <tr><td>Organic → Hub</td><td><span class="ds-font-numeric">chart-2</span></td><td class="ds-lt-num">32</td></tr>
+                <tr><td>Email → Hub</td><td><span class="ds-font-numeric">chart-3</span></td><td class="ds-lt-num">20</td></tr>
+                <tr><td>Social → Hub</td><td><span class="ds-font-numeric">chart-5</span></td><td class="ds-lt-num">12</td></tr>
+                <tr><td>Hub → Qualified</td><td><span class="ds-font-numeric">chart-6</span></td><td class="ds-lt-num">100</td></tr>
+                <tr><td>Qualified → Opp.</td><td><span class="ds-font-numeric">chart-7</span></td><td class="ds-lt-num">44</td></tr>
+                <tr><td>Qualified → Closed</td><td><span class="ds-font-numeric">chart-8</span></td><td class="ds-lt-num">56</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </figure>
+      </section>
+
+      <section class="ds-showcase-section" id="sec-tags" aria-labelledby="h-tags">
+        <h3 class="ds-section-title"><span class="ds-section-title__num">15</span>Tags &amp; tooltips</h3>
+        <p class="ds-diagram-note" style="margin:-8px 0 12px">Semantic tags mirror chart hues. Click underlined terms (click-dismiss).</p>
+        <p style="margin:0 0 14px;font-size:13px;line-height:1.65">
+          <span class="ds-tag ds-tag--1">Sky</span>
+          <span class="ds-tag ds-tag--2">Teal</span>
+          <span class="ds-tag ds-tag--3">Violet</span>
+          <span class="ds-tag ds-tag--4">Plum</span>
+          <span class="ds-tag ds-tag--5">Sage</span>
+          <span class="ds-tag ds-tag--6">Yellow</span>
+          <span class="ds-tag ds-tag--7">Amber</span>
+          <span class="ds-tag ds-tag--8">Coral</span>
+          <span class="ds-tag ds-tag--pos">Positive</span>
+          <span class="ds-tag ds-tag--neg">Risk</span>
+          <span class="ds-pill">Filter</span>
+          <span class="ds-pill ds-pill--soft">Optional</span>
+        </p>
+        <p class="ds-prose" style="margin:0;font-size:14px;max-width:62ch">
+          <span class="ds-tip ds-tip--click" role="button" tabindex="0" aria-expanded="false">Baseline cohort<span class="ds-tip__bubble">Users who matched criteria on day zero of the window; excludes pilot accounts.</span></span>
+          vs
+          <span class="ds-tip ds-tip--click" role="button" tabindex="0" aria-expanded="false">Lift<span class="ds-tip__bubble">Relative change vs baseline cohort in the same geography bucket.</span></span>
+          — click each term to toggle.
+        </p>
+      </section>
+
+      <section class="ds-showcase-section" id="sec-tabs" aria-labelledby="h-tabs">
+        <h3 class="ds-section-title"><span class="ds-section-title__num">16</span>Tabbed views</h3>
+        <div class="ds-tabs" id="demo-tabs">
+          <ul class="ds-tabs__list" role="tablist" aria-label="View switcher">
+            <li class="ds-tabs__tab" role="presentation">
+              <button type="button" class="ds-tabs__btn" role="tab" id="tab-a" aria-controls="panel-a" aria-selected="true">Table</button>
+            </li>
+            <li class="ds-tabs__tab" role="presentation">
+              <button type="button" class="ds-tabs__btn" role="tab" id="tab-b" aria-controls="panel-b" aria-selected="false">Chart</button>
+            </li>
+            <li class="ds-tabs__tab" role="presentation">
+              <button type="button" class="ds-tabs__btn" role="tab" id="tab-c" aria-controls="panel-c" aria-selected="false">Notes</button>
+            </li>
+          </ul>
+          <div class="ds-tabs__panel ds-tabs__panel--active" role="tabpanel" id="panel-a" aria-labelledby="tab-a">
+            <p>Same slice as a grid — swap markup only.</p>
+            <p class="ds-font-numeric" style="margin-top:8px;margin-bottom:0;color:var(--text)">West · Users 41.2K · Conv. 6.1%</p>
+          </div>
+          <div class="ds-tabs__panel" role="tabpanel" id="panel-b" aria-labelledby="tab-b">
+            <p>Use <span class="ds-font-numeric">DsCharts.chartPalette()</span> so series colors track tokens.</p>
+          </div>
+          <div class="ds-tabs__panel" role="tabpanel" id="panel-c" aria-labelledby="tab-c">
+            <p>Assumptions and caveats belong here so the executive summary stays tight.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="ds-report-footer">
+        <span>Analysis DS · theme/design-system.html</span>
+        <span class="ds-font-numeric">theme/theme.css · theme/charts-ds.js</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js" crossorigin></script>
+  <script src="charts-ds.js"></script>
+  <script>
+    (function () {
+      var root = document.getElementById('demo-tabs');
+      if (!root) return;
+      var tabs = root.querySelectorAll('[role="tab"]');
+      var panels = root.querySelectorAll('[role="tabpanel"]');
+
+      function activate(id) {
+        tabs.forEach(function (btn) {
+          var on = btn.id === id;
+          btn.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        panels.forEach(function (panel) {
+          var on = panel.getAttribute('aria-labelledby') === id;
+          panel.classList.toggle('ds-tabs__panel--active', on);
+        });
+      }
+
+      tabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activate(btn.id);
+        });
+      });
+    })();
+
+    (function () {
+      document.querySelectorAll('.ds-tip--click').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var open = !el.classList.contains('is-open');
+          document.querySelectorAll('.ds-tip--click').forEach(function (o) {
+            if (o !== el) {
+              o.classList.remove('is-open');
+              o.setAttribute('aria-expanded', 'false');
+            }
+          });
+          el.classList.toggle('is-open', open);
+          el.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      });
+      document.addEventListener('click', function () {
+        document.querySelectorAll('.ds-tip--click.is-open').forEach(function (el) {
+          el.classList.remove('is-open');
+          el.setAttribute('aria-expanded', 'false');
+        });
+      });
+      document.querySelectorAll('.ds-tip__bubble').forEach(function (bubble) {
+        bubble.addEventListener('click', function (e) {
+          e.stopPropagation();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
