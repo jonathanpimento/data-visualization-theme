@@ -24,6 +24,7 @@
   <nav class="ds-nav-rail" aria-label="On this page">
     <ul class="ds-nav-rail__list">
       <li><a class="ds-nav-rail__link" href="#sec-foundations"><span class="ds-nav-rail__dot" aria-hidden="true"></span><span class="ds-nav-rail__label">Foundations</span></a></li>
+      <li><a class="ds-nav-rail__link" href="#sec-layout-spacing"><span class="ds-nav-rail__dot" aria-hidden="true"></span><span class="ds-nav-rail__label">Layout &amp; spacing</span></a></li>
       <li><a class="ds-nav-rail__link" href="#sec-chrome"><span class="ds-nav-rail__dot" aria-hidden="true"></span><span class="ds-nav-rail__label">Report chrome</span></a></li>
       <li><a class="ds-nav-rail__link" href="#sec-prose"><span class="ds-nav-rail__dot" aria-hidden="true"></span><span class="ds-nav-rail__label">Body copy</span></a></li>
       <li><a class="ds-nav-rail__link" href="#sec-exec"><span class="ds-nav-rail__dot" aria-hidden="true"></span><span class="ds-nav-rail__label">Executive summary</span></a></li>
@@ -41,6 +42,7 @@
       <li><a class="ds-nav-rail__link" href="#sec-sankey"><span class="ds-nav-rail__dot" aria-hidden="true"></span><span class="ds-nav-rail__label">Sankey</span></a></li>
       <li><a class="ds-nav-rail__link" href="#sec-tags"><span class="ds-nav-rail__dot" aria-hidden="true"></span><span class="ds-nav-rail__label">Tags &amp; tooltips</span></a></li>
       <li><a class="ds-nav-rail__link" href="#sec-tabs"><span class="ds-nav-rail__dot" aria-hidden="true"></span><span class="ds-nav-rail__label">Tabs</span></a></li>
+      <li><a class="ds-nav-rail__link" href="#sec-examples"><span class="ds-nav-rail__dot" aria-hidden="true"></span><span class="ds-nav-rail__label">Example reports</span></a></li>
     </ul>
   </nav>
 
@@ -59,7 +61,7 @@
         </div>
 
         <h3 class="ds-section-label">Neutral surfaces</h3>
-        <div class="ds-chart" style="padding:18px 20px">
+        <div class="ds-chart">
           <div class="ds-grid-3" style="gap:12px">
             <div style="padding:14px;border-radius:8px;background:var(--page-bg);border:1px solid var(--border)"><span class="ds-font-numeric" style="font-size:11px;color:var(--text-muted)">--page-bg</span></div>
             <div style="padding:14px;border-radius:8px;background:var(--surface);border:1px solid var(--border)"><span class="ds-font-numeric" style="font-size:11px;color:var(--text-muted)">--surface</span></div>
@@ -68,8 +70,8 @@
           <p class="ds-diagram-note" style="margin-top:12px;margin-bottom:0">Primary text, muted meta, and borders stay neutral so charts carry color.</p>
         </div>
 
-        <h3 class="ds-section-label" style="margin-top:28px">Chart palette — cool to warm</h3>
-        <div class="ds-chart" style="padding:18px 20px">
+        <h3 class="ds-section-label">Chart palette — cool to warm</h3>
+        <div class="ds-chart">
           <table class="ds-legend-table">
             <thead>
               <tr>
@@ -92,10 +94,31 @@
           <p class="ds-diagram-note" style="margin-top:12px;margin-bottom:0">Soft fills use <span class="ds-font-numeric">--chart-N-soft</span> for tags and shaded regions. Multi-series charts cycle <span class="ds-font-numeric">1→8</span> in this cool-to-warm order.</p>
         </div>
 
-        <h3 class="ds-section-label" style="margin-top:28px">Typography</h3>
-        <div class="ds-prose ds-chart" style="padding:20px 22px;margin:0">
+        <h3 class="ds-section-label">Typography</h3>
+        <div class="ds-prose ds-chart">
           <p><strong>DM Sans</strong> — headings, body, labels. Keep measure near 60 characters for dense paragraphs.</p>
           <p class="ds-font-numeric" style="margin:0;font-size:14px;color:var(--text)">IBM Plex Mono · 0123456789 · 1,284,009 · +14.2%</p>
+        </div>
+
+        <h3 class="ds-section-label" id="sec-layout-spacing">Layout &amp; spacing</h3>
+        <div class="ds-chart">
+          <p class="ds-diagram-note" style="margin-bottom:14px">The report column (<span class="ds-font-numeric">.ds-page</span>) is capped at <span class="ds-font-numeric">--ds-content-max</span>. Each <span class="ds-font-numeric">.ds-showcase-section</span> stacks children with a uniform vertical gap; section titles align to the same left edge as bordered surfaces. Single charts, tables, and tabs use <span class="ds-font-numeric">width:100%</span> so they fill that column.</p>
+          <table class="ds-legend-table">
+            <thead>
+              <tr>
+                <th scope="col">Token</th>
+                <th scope="col">Role</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="ds-font-numeric">--ds-content-max</span></td><td>Max width of the main report column (matches <span class="ds-font-numeric">.ds-page</span>).</td></tr>
+              <tr><td><span class="ds-font-numeric">--ds-page-padding-x</span> · <span class="ds-font-numeric">--ds-page-padding-y</span></td><td>Horizontal and vertical padding for <span class="ds-font-numeric">.ds-page</span> (narrow viewports use smaller vertical padding via media rules).</td></tr>
+              <tr><td><span class="ds-font-numeric">--ds-space-section-gap</span></td><td>Space between sections (<span class="ds-font-numeric">.ds-showcase-section</span> margin-bottom).</td></tr>
+              <tr><td><span class="ds-font-numeric">--ds-space-component-gap</span></td><td>Space between block-level items inside a section (flex gap on <span class="ds-font-numeric">.ds-showcase-section</span>).</td></tr>
+              <tr><td><span class="ds-font-numeric">--ds-inset-surface-x</span> · <span class="ds-font-numeric">--ds-inset-surface-y</span> · <span class="ds-font-numeric">--ds-inset-surface-y-tight</span></td><td>Padding inside bordered surfaces (<span class="ds-font-numeric">.ds-chart</span> bottom uses the tight value).</td></tr>
+            </tbody>
+          </table>
+          <p class="ds-diagram-note" style="margin-top:14px;margin-bottom:0">Use <span class="ds-font-numeric">.ds-section-lead</span> for a short line under a section title; stack dense rows with <span class="ds-font-numeric">.ds-stack--dense</span>. Centered pies in a split layout: add <span class="ds-font-numeric">.ds-echarts--pie-contained</span>.</p>
         </div>
       </section>
 
@@ -103,12 +126,12 @@
         <div class="ds-part-header">
           <h2 id="h-chrome">Report chrome</h2>
         </div>
-        <header class="ds-report-header ds-chart" style="margin-bottom:16px;padding:22px 24px">
+        <header class="ds-report-header ds-chart">
           <p class="ds-eyebrow">Quarterly snapshot</p>
           <h2 class="ds-report-title" style="font-size:1.45rem">North America funnel</h2>
           <p class="ds-report-subtitle">April 1 – April 28, 2026 · excludes internal test accounts</p>
         </header>
-        <footer class="ds-report-footer ds-chart" style="margin-top:0;padding:16px 24px">
+        <footer class="ds-report-footer ds-chart">
           <span>Generated for stakeholders · not for redistribution</span>
           <span class="ds-font-numeric">Ref · ANA-2026-04</span>
         </footer>
@@ -116,7 +139,7 @@
 
       <section class="ds-showcase-section" id="sec-prose" aria-labelledby="h-prose">
         <h3 class="ds-section-title"><span class="ds-section-title__num">01</span>Text block</h3>
-        <div class="ds-prose ds-chart" style="padding:22px 24px">
+        <div class="ds-prose ds-chart">
           <p>Use <code class="ds-font-numeric" style="font-size:12px">.ds-prose</code> inside a bordered surface for methodology, caveats, or definitions. One idea per paragraph; lead with the implication, then the method.</p>
           <p style="margin-bottom:0">This component uses the same border and radius as figures so the page rhythm stays even.</p>
         </div>
@@ -137,7 +160,7 @@
 
       <section class="ds-showcase-section" id="sec-insights" aria-labelledby="h-insights">
         <h3 class="ds-section-title"><span class="ds-section-title__num">03</span>Key insights</h3>
-        <p class="ds-diagram-note" style="margin:-8px 0 16px">Same pattern as the paywall dashboard — label, headline, stats row, narrative body.</p>
+        <p class="ds-section-lead">Same pattern as the paywall dashboard — label, headline, stats row, narrative body.</p>
         <div class="ds-insights-grid">
           <article class="ds-insight-card">
             <p class="ds-insight-card__label">Top segment</p>
@@ -204,7 +227,7 @@
 
       <section class="ds-showcase-section" id="sec-metrics" aria-labelledby="h-metrics">
         <h3 class="ds-section-title"><span class="ds-section-title__num">04</span>Metric tiles</h3>
-        <p class="ds-diagram-note" style="margin:-8px 0 16px">Wide tiles with neutral chrome; pair metrics to chart series via tags or legends — not left stripes.</p>
+        <p class="ds-section-lead">Wide tiles with neutral chrome; pair metrics to chart series via tags or legends — not left stripes.</p>
         <div class="ds-metric-grid">
           <div class="ds-metric-tile">
             <div class="ds-metric-tile__label">Sessions</div>
@@ -285,8 +308,8 @@
 
       <section class="ds-showcase-section" id="sec-progress" aria-labelledby="h-progress">
         <h3 class="ds-section-title"><span class="ds-section-title__num">06</span>Progress</h3>
-        <p class="ds-diagram-note" style="margin:-8px 0 14px">Tracks map to chart colors <span class="ds-font-numeric">1–4</span>; click underlined labels for targets.</p>
-        <div class="ds-stack" style="gap:14px;max-width:100%">
+        <p class="ds-section-lead">Tracks map to chart colors <span class="ds-font-numeric">1–4</span>; click underlined labels for targets.</p>
+        <div class="ds-stack ds-stack--dense">
           <div class="ds-progress">
             <div class="ds-progress__track"><div class="ds-progress__fill ds-progress__fill--1" style="width:72%"></div></div>
             <div class="ds-progress__meta"><span><span class="ds-tip ds-tip--click" role="button" tabindex="0" aria-expanded="false" aria-label="Goal definition">Goal<span class="ds-tip__bubble">Target = 100% of Q2 revenue plan; current pace annualizes to 94%.</span></span> · North</span><span class="ds-font-numeric">72%</span></div>
@@ -439,7 +462,7 @@
 
       <section class="ds-showcase-section" id="sec-tags" aria-labelledby="h-tags">
         <h3 class="ds-section-title"><span class="ds-section-title__num">15</span>Tags &amp; tooltips</h3>
-        <p class="ds-diagram-note" style="margin:-8px 0 12px">Semantic tags mirror chart hues. Click underlined terms (click-dismiss).</p>
+        <p class="ds-section-lead">Semantic tags mirror chart hues. Click underlined terms (click-dismiss).</p>
         <p style="margin:0 0 14px;font-size:13px;line-height:1.65">
           <span class="ds-tag ds-tag--1">Sky</span>
           <span class="ds-tag ds-tag--2">Teal</span>
@@ -486,6 +509,20 @@
           <div class="ds-tabs__panel" role="tabpanel" id="panel-c" aria-labelledby="tab-c">
             <p>Assumptions and caveats belong here so the executive summary stays tight.</p>
           </div>
+        </div>
+      </section>
+
+      <section class="ds-showcase-section" id="sec-examples" aria-labelledby="h-examples">
+        <div class="ds-part-header">
+          <h2 id="h-examples">Example reports</h2>
+          <span class="ds-note">Pages built with this design system</span>
+        </div>
+        <div class="ds-prose ds-chart">
+          <ul style="margin:0;padding-left:1.25em;line-height:1.75">
+            <li><a href="../ds-paywalls/dashboard.html">Paywalls dashboard</a> — <span class="ds-font-numeric">ds-paywalls/dashboard.html</span></li>
+            <li><a href="../ds-languages/data-analysis.html">Languages analysis</a> — <span class="ds-font-numeric">ds-languages/data-analysis.html</span></li>
+            <li><a href="../ds-prompts/prompt.html">Prompts report</a> — <span class="ds-font-numeric">ds-prompts/prompt.html</span></li>
+          </ul>
         </div>
       </section>
 

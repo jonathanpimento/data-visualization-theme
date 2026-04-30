@@ -71,6 +71,17 @@
   --link-underline: color-mix(in srgb, var(--chart-2) 38%, transparent);
   --link-underline-hover: var(--chart-2);
   --focus-ring: var(--chart-2);
+
+  /* —— Layout & spacing (report column, sections, surfaces) —— */
+  --ds-content-max: 880px;
+  --ds-page-padding-x: 32px;
+  --ds-page-padding-y: 48px;
+  --ds-page-padding-y-mobile: 28px;
+  --ds-space-section-gap: 48px;
+  --ds-space-component-gap: 24px;
+  --ds-inset-surface-x: 18px;
+  --ds-inset-surface-y: 16px;
+  --ds-inset-surface-y-tight: 12px;
 }
 
 *,
@@ -192,20 +203,27 @@ body.ds-theme {
 .ds-page {
   position: relative;
   z-index: 1;
-  max-width: 880px;
+  width: 100%;
+  max-width: var(--ds-content-max);
   margin: 0 auto;
-  padding: 48px 32px 72px;
+  padding: var(--ds-page-padding-y) var(--ds-page-padding-x) 72px;
 }
 
 @media (max-width: 768px) {
   .ds-page {
-    padding: 28px 20px 56px;
+    padding: var(--ds-page-padding-y-mobile) 20px 56px;
   }
 }
 
-/* Consistent vertical rhythm for showcase sections */
+/* Consistent vertical rhythm: uniform gaps inside sections; section gap controls page rhythm */
 .ds-showcase-section {
-  margin-bottom: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--ds-space-component-gap);
+  width: 100%;
+  min-width: 0;
+  margin-bottom: var(--ds-space-section-gap);
 }
 
 .ds-showcase-section:last-child {
@@ -214,6 +232,30 @@ body.ds-theme {
 
 .ds-showcase-section > .ds-part-header:first-child {
   margin-top: 0;
+}
+
+/* Section titles / figures align to the content column; surfaces span full column width */
+.ds-showcase-section > .ds-section-title,
+.ds-showcase-section > .ds-part-header {
+  flex-shrink: 0;
+}
+
+.ds-showcase-section figure {
+  margin-left: 0;
+  margin-right: 0;
+  width: 100%;
+  min-width: 0;
+}
+
+.ds-showcase-section > .ds-chart,
+.ds-showcase-section > .ds-table-wrap,
+.ds-showcase-section > .ds-tabs,
+.ds-showcase-section > .ds-metric-grid,
+.ds-showcase-section > .ds-insights-grid,
+.ds-showcase-section > .ds-exec-summary,
+.ds-showcase-section > .ds-stack {
+  width: 100%;
+  min-width: 0;
 }
 
 [id^="sec-"] {
@@ -326,6 +368,11 @@ body.ds-theme {
   margin-top: 14px;
   padding-top: 12px;
   border-top: 1px solid var(--border-light);
+}
+
+/* Section-level legend under a table: vertical rhythm comes from .ds-showcase-section gap */
+.ds-showcase-section > .ds-figure-meta {
+  margin-top: 0;
 }
 
 .ds-figure-meta__title {
@@ -524,6 +571,10 @@ body.ds-theme {
   gap: 2rem;
 }
 
+.ds-stack--dense {
+  gap: 14px;
+}
+
 .ds-grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -590,6 +641,15 @@ body.ds-theme {
   gap: 8px;
 }
 
+/* Nested chrome demo inside a bordered surface — avoid double outer margins */
+.ds-report-header.ds-chart {
+  margin-bottom: 0;
+}
+
+.ds-report-footer.ds-chart {
+  margin-top: 0;
+}
+
 /* -------------------------------------------------------------------------- */
 /* Section titles & dividers                                                   */
 /* -------------------------------------------------------------------------- */
@@ -600,13 +660,13 @@ body.ds-theme {
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  margin-bottom: 12px;
+  margin: 0;
 }
 
 .ds-section-title {
   font-size: 15px;
   font-weight: 600;
-  margin: 0 0 16px;
+  margin: 0;
   display: flex;
   align-items: baseline;
   gap: 12px;
@@ -641,7 +701,7 @@ body.ds-theme {
   align-items: baseline;
   gap: 12px;
   flex-wrap: wrap;
-  margin: 48px 0 24px;
+  margin: 0;
 }
 
 .ds-part-header h2 {
@@ -721,6 +781,8 @@ body.ds-theme {
 /* -------------------------------------------------------------------------- */
 
 .ds-table-wrap {
+  width: 100%;
+  min-width: 0;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
@@ -842,7 +904,10 @@ body.ds-theme {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 16px 18px 12px;
+  padding: var(--ds-inset-surface-y) var(--ds-inset-surface-x) var(--ds-inset-surface-y-tight);
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .ds-chart__title {
@@ -855,6 +920,8 @@ body.ds-theme {
 /* Apache ECharts mount nodes — explicit height required for canvas */
 .ds-echarts {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   height: 260px;
   min-height: 200px;
 }
@@ -863,16 +930,24 @@ body.ds-theme {
   height: 300px;
 }
 
+/* Default: single column uses full content width; use --pie-contained for a centered cap */
 .ds-echarts--pie {
   height: 340px;
+  width: 100%;
+  max-width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.ds-echarts--pie-contained {
   max-width: 400px;
   margin-left: auto;
   margin-right: auto;
 }
 
-/* Full-width pie/donut (e.g. dashboard surface split) */
+/* Full-width pie/donut (alias — same as default single-column behavior) */
 .ds-echarts--pie-full {
-  max-width: none;
+  max-width: 100%;
   width: 100%;
   margin-left: 0;
   margin-right: 0;
@@ -1106,6 +1181,8 @@ body.ds-theme {
 /* -------------------------------------------------------------------------- */
 
 .ds-tabs {
+  width: 100%;
+  min-width: 0;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--surface);
@@ -1154,7 +1231,7 @@ body.ds-theme {
 }
 
 .ds-tabs__panel {
-  padding: 16px 18px;
+  padding: var(--ds-inset-surface-y) var(--ds-inset-surface-x);
   display: none;
 }
 
@@ -1184,7 +1261,24 @@ body.ds-theme {
 .ds-diagram-note {
   font-size: 12px;
   color: var(--text-muted);
+  margin: 0;
+}
+
+.ds-chart > .ds-diagram-note:first-child {
+  margin-bottom: 10px;
+}
+
+.ds-chart > .ds-diagram-note:not(:first-child) {
   margin-top: 10px;
+}
+
+/* Lead line under a section title (replaces ad hoc negative margins) */
+.ds-section-lead {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.55;
+  max-width: 62ch;
 }
 
 /* -------------------------------------------------------------------------- */
